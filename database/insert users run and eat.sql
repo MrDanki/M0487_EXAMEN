@@ -1,3 +1,4 @@
+USE mp0487_run_eat;
 
 INSERT INTO usuarios (nombre_completo, email, contrasena, tipo_usuario, foto_perfil, fecha_registro, activo) VALUES
 ('Gorka Ramirez',          'gorkaramirez@runandeat.com',          '123', 'organizador', 'public/img/user-photos/user.png', NOW(), 1),
