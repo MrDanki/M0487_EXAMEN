@@ -226,11 +226,12 @@ class EventController
         header("Location: " . $page);
         exit();
     }
-
+//
     public function eliminarEvento(): void
     {
         $id_evento = (int)($_POST["id_evento"] ?? 0);
         $id_usuario = $_SESSION["id_usuario"] ?? null;
+        $tipo_usuario = $_SESSION["tipo_usuario"] ?? null;
 
         if (!$id_usuario) {
             $this->redirectWithError("../view/login.php", "Debes iniciar sesión para realizar esta acción.");
@@ -243,7 +244,8 @@ class EventController
             return;
             }
 
-        if ($_SESSION['tipo_usuario'] !== 'organizador' || $_SESSION['tipo_usuario'] !== 'admin') {
+        if ($tipo_usuario !== 'organizador' && $tipo_usuario !== 'admin') {
+
             $this->redirectWithError("../index.php", "Error, no tiene autorización.");
             return;
         }

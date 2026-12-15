@@ -21,7 +21,8 @@ administración de la plataforma.
 Proyecto académico desarrollado para el ciclo formativo de 
 Desarrollo de Aplicaciones Web (DAW).
 */
-
+CREATE DATABASE IF NOT EXISTS mp0487_run_eat;
+USE mp0487_run_eat;
  
 CREATE TABLE USUARIOS (
     id_usuario      INT          AUTO_INCREMENT PRIMARY KEY,
